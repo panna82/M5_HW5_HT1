@@ -3,19 +3,13 @@
 #include "Windows.h"
 
 template <class T>
-T square(T& value)
+T CalcSquare(T& value)
 {
     return value * value;
 }
 
-template <>
-std::string square(std::string& value)
-{
-    return value + "*" + value;
-}
-
-template <>
-std::vector<int> square(std::vector<int>& v)
+template <class T>
+std::vector<T> CalcSquare(std::vector<T>& v)
 {
     if (!v.empty())
     {
@@ -26,7 +20,15 @@ std::vector<int> square(std::vector<int>& v)
     }
     return v;
 }
-static void printVector(std::vector<int>& v) {
+
+template <>
+std::string CalcSquare(std::string& value)
+{
+    return value + "*" + value;
+}
+
+template <class T>
+static void printVector(std::vector<T>& v) {
     for (const auto& value : v)
         std::cout << value << " ";
 }
@@ -37,15 +39,23 @@ int main()
     int a = 5;
     double b = 5.25;
     std::string str = "Hello";
-    std::cout << a << " в квадрате = " << square(a) << std::endl;
-    std::cout << b << " в квадрате = " << square(b) << std::endl;
-    std::cout << str << " в квадрате = " << square(str) << std::endl;
-    std::vector<int> v{ 1,2,3,4,5,6,7,8,9,10 };
+    std::cout << a << " в квадрате = " << CalcSquare(a) << std::endl;
+    std::cout << b << " в квадрате = " << CalcSquare(b) << std::endl;
+    std::cout << str << " в квадрате = " << CalcSquare(str) << std::endl;
+    std::vector<int> v{1,2,3,4,5,6,7,8,9,10};
     std::cout << "Вектор {";
     printVector(v);
     std::cout << "} в квадрате = ";
-    square(v);
+    CalcSquare(v);
     printVector(v);
     std::cout << std::endl;
+    std::vector<double> v2{ 1.5,2.25,3,4.05,5,6.3,7.2,8,9.11,10.15};
+    std::cout << "Вектор {";
+    printVector(v2);
+    std::cout << "} в квадрате = ";
+    CalcSquare(v2);
+    printVector(v2);
+    std::cout << std::endl;
 
+    return 0;
 }
